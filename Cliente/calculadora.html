@@ -1,33 +1,114 @@
-<!DOCTYPE html>
-<html> 
-<head>
-<title> Calculadora</title>
-<style></style>
-</head>    
-<body> 
+<!doctype html>
+<html>
+  <head>
+    <title>Calculadora</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
 
-        <div id="contenedor-Calculadora">
-            <div id="contendor-texto"> 
-                <span> </span>
-            </div>
-            <div id="contenedor-numeros">
-                <a class="boton"> 0 </a>
-                <a class="boton"> 1 </a>
-                <a class="boton"> 2 </a>
-                <a class="boton"> 3 </a>
-                <a class="boton"> 4 </a>
-                <a class="boton"> 5 </a>
-                <a class="boton"> 6 </a>
-                <a class="boton"> 7 </a>
-                <a class="boton"> 8 </a>
-                <a class="boton"> 9 </a>
-                <a class="boton"> + </a>
-                <a class="boton"> - </a>
-                <a class="boton"> / </a>
-                <a class="boton"> * </a>
-            </div>
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        font-family: Arial, sans-serif;
+        background: radial-gradient(circle at top, #e6ed1c, #763ba0 65%);
+      }
 
-        </div>
+      #contenedor-Calculadora {
+        width: min(360px, calc(100vw - 32px));
+        padding: 22px;
+        border-radius: 26px;
+        background: #191d29;
+        box-shadow: 0 20px 50px #0008;
+      }
 
-</body>
+      #contenedor-texto {
+        min-height: 90px;
+        margin-bottom: 16px;
+        padding: 18px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #10131b;
+        color: #f5f6fa;
+        font-size: 2.5rem;
+      }
+
+      #contenedor-numeros {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .boton {
+        height: 62px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 16px;
+        background: #2a3040;
+        color: #f5f6fa;
+        font: inherit;
+        font-size: 1.25rem;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 150ms ease,
+          background 150ms ease;
+      }
+
+      /* las teclas 11 a 14 son los operadores. */
+      .boton:nth-child(n + 11) {
+        background: #ff9f43;
+        color: #171923;
+      }
+
+      .boton:hover {
+        transform: translateY(-2px);
+        background: #3a4256;
+      }
+
+      .boton:nth-child(n + 11):hover {
+        background: #ffb267;
+      }
+
+      .boton:active {
+        transform: scale(0.96);
+      }
+
+      .boton:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="contenedor-Calculadora">
+      <div id="contenedor-texto">
+        <span> 0 </span>
+      </div>
+      <div id="contenedor-numeros">
+        <button type="button" class="boton">0</button>
+        <button type="button" class="boton">1</button>
+        <button type="button" class="boton">2</button>
+        <button type="button" class="boton">3</button>
+        <button type="button" class="boton">4</button>
+        <button type="button" class="boton">5</button>
+        <button type="button" class="boton">6</button>
+        <button type="button" class="boton">7</button>
+        <button type="button" class="boton">8</button>
+        <button type="button" class="boton">9</button>
+        <button type="button" class="boton">+</button>
+        <button type="button" class="boton">-</button>
+        <button type="button" class="boton">*</button>
+        <button type="button" class="boton">/</button>
+        <button type="button" class="boton">C</button>
+      </div>
+    </div>
+  </body>
 </html>
