@@ -1,0 +1,23 @@
+<html>
+  <head>
+    <title>4.18 suma de números naturales</title>
+  </head>
+  <body>
+    <script>
+      let n = 0;
+      n = parseInt(prompt("ingrese el numero"));
+
+      const SumaRecursiva = (n) => {
+        if (n == 0) {
+          return 0;
+        } else {
+          return n + SumaRecursiva(n - 1);
+        }
+      };
+
+      console.log(
+        `la suma recursiva de los números naturales hasta ${n} es: ${SumaRecursiva(n)}`,
+      );
+    </script>
+  </body>
+</html>

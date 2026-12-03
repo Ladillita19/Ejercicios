@@ -1,0 +1,20 @@
+<html>
+  <head>
+    <title>5.26 Letras de Castellano</title>
+  </head>
+  <body>
+    <script>
+      let castellano = new RegExp(/^[a-záéíóúüñ]+$/i);
+
+      let texto1 = "HolaEsteDeberiaDartrue";
+      let texto2 = "HolaEsteDeberiaD4rf4lse";
+      let texto3 = "áéíóúñ";
+      let texto4 = "ñNa";
+
+      document.write(`${texto1}: ${castellano.test(texto1)} <br>`);
+      document.write(`${texto2}: ${castellano.test(texto2)} <br>`);
+      document.write(`${texto3}: ${castellano.test(texto3)} <br>`);
+      document.write(`${texto4}: ${castellano.test(texto4)}`);
+    </script>
+  </body>
+</html>

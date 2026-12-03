@@ -1,0 +1,73 @@
+<html>
+  <head>
+    <title>3,03 Dibujar tablas</title>
+  </head>
+  <body>
+    <script>
+      const personas = [
+        {
+          nombre: "Fernando",
+          edad: 25,
+          ciudad: "Madrid",
+        },
+        {
+          nombre: "Laura",
+          profesion: "Diseñadora",
+          telefono: "612345678",
+        },
+        {
+          nombre: "Carlos",
+          edad: 30,
+          pais: "España",
+          activo: true,
+        },
+        {
+          producto: "Ordenador",
+          precio: 899.99,
+          stock: 15,
+        },
+        {
+          nombre: "Ana",
+          edad: 22,
+          ciudad: "Barcelona",
+          estudios: "Informática",
+          matriculada: true,
+        },
+      ];
+
+      const DrawTable = (objetos) => {
+        let propiedades = new Set();
+
+        // Tomamos todas las propiedades de los distintos objetos y al ser un conjunto, las propiedades repetidas se descartan automaticante
+        for (let objeto of objetos) {
+          for (propiedad in objeto) {
+            propiedades.add(propiedad);
+          }
+        }
+
+        let resultado = "<table border='1'><tr>";
+
+        for (propiedad of propiedades) {
+          resultado += `<td>${propiedad}</td>`;
+        }
+        resultado += `</tr>`;
+
+        for (objeto of objetos) {
+          resultado += `<tr>`;
+          for (propiedad of propiedades) {
+            if (propiedad in objeto) {
+              resultado += `<td> ${objeto[propiedad]} </td>`;
+            } else {
+              resultado += `<td>  </td>`;
+            }
+          }
+          resultado += `</tr>`;
+        }
+
+        return document.write(resultado);
+      };
+
+      DrawTable(personas);
+    </script>
+  </body>
+</html>

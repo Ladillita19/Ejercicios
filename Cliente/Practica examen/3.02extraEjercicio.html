@@ -1,0 +1,89 @@
+<html>
+  <head>
+    <title>3,03 Dibujar tablas</title>
+  </head>
+  <body>
+    <script>
+      const DrawTable = (objetos) => {
+        let resultado = "<table border='1'>";
+        resultado += `<tr>`;
+
+        // La cabecera de la tabla va de aqui
+        for (let propiedad in objetos[0]) {
+          resultado += `<td>${propiedad}</td>`;
+        }
+
+        resultado += `</tr>`;
+        // hasta aqui
+
+        for (let objeto of objetos) {
+          resultado += `<tr>`;
+
+          for (let propiedad in objeto) {
+            resultado += `<td>${objeto[propiedad]}</td>`;
+          }
+
+          resultado += `</tr>`;
+        }
+
+        document.write(resultado);
+      };
+
+      /* resultado += `<tr>`;
+        for (let propiedad in objetos[0]) {
+          resultado += ` <td> ${propiedad} </td>`;
+        }
+        resultado += `</tr>`;
+        for (let persona of objetos) {
+          resultado += `<tr>`;
+          resultado += `<td> ${persona.nombre} </td>`;
+          resultado += `<td> ${persona.edad} </td>`;
+          resultado += `<td> ${persona.ciudad} </td>`;
+          resultado += `</tr>`;
+        }
+
+        resultado += `</table>`;
+
+        return document.write(resultado);
+      };
+            */
+      class Persona {
+        constructor(nombre, edad, ciudad) {
+          this.nombre = nombre;
+          this.edad = edad;
+          this.ciudad = ciudad;
+        }
+      }
+
+      let personas = [
+        { nombre: "Juan", edad: 30, ciudad: "Madrid" },
+        { nombre: "María", edad: 25, ciudad: "Barcelona" },
+        { nombre: "Pedro", edad: 35, ciudad: "Valencia" },
+      ];
+
+      let alumnos = [
+        {
+          nombre: "Carlos",
+          asignatura: "Programación",
+          nota: 8,
+        },
+        {
+          nombre: "Lucía",
+          asignatura: "Bases de datos",
+          nota: 9,
+          recuperacion: false,
+        },
+      ];
+
+      let productos = [
+        { nombre: "PC", precio: 800, marca: "HP" },
+        { nombre: "Móvil", precio: 400, marca: "Samsung" },
+      ];
+
+      DrawTable(productos);
+
+      DrawTable(personas);
+      DrawTable(alumnos);
+    </script>
+  </body>
+</html>

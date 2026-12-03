@@ -1,0 +1,31 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      let elementos = new Array(10);
+
+      const rellenarYordenar = (elementos) => {
+        for (let i = 0; i < elementos.length; i++) {
+          elementos[i] = Math.floor(Math.random() * 100);
+        }
+        elementos.sort((a, b) => {
+          let numA = a % 10 === 0;
+          let numB = b % 10 === 0;
+
+          if (numA && !numB) {
+            return -1;
+          } else if (!numA && numB) {
+            return 1;
+          } else {
+            return 0;
+          }
+        });
+        return elementos;
+      };
+
+      console.log(rellenarYordenar(elementos));
+    </script>
+  </body>
+</html>

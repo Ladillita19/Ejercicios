@@ -1,0 +1,49 @@
+<html>
+  <head>
+    <title>5.10 Area del circulo</title>
+  </head>
+  <body>
+    <script>
+      class objetoFecha {
+        constructor(fecha) {
+          this.fecha = new Date(fecha);
+        }
+
+        difFechas(fecha) {
+          let fecha1 = new Date(this.fecha);
+          let fecha2 = new Date(fecha.fecha);
+          let diferencia = fecha1.getTime() - fecha2.getTime();
+          let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+          return dias;
+        }
+
+        maxFecha(fecha) {
+          let fecha1 = new Date(this.fecha);
+          let fecha2 = new Date(fecha.fecha);
+          let maxFecha = fecha1 > fecha2 ? fecha1 : fecha2;
+          return maxFecha;
+        }
+
+        testFecha() {}
+
+        ayer() {
+          let ayer = new Date(this.fecha);
+          ayer.setDate(ayer.getDate() - 1);
+          return ayer;
+        }
+
+        manana() {
+          let manana = new Date(this.fecha);
+          manana.setDate(manana.getDate() + 1);
+          return manana;
+        }
+      }
+
+      objetoFecha1 = new objetoFecha("2023-06-01");
+      objetoFecha2 = new objetoFecha("2025-06-01");
+      document.write(
+        `La diferencia de dias es: ${objetoFecha2.difFechas(objetoFecha1)} dias <br>`,
+      );
+    </script>
+  </body>
+</html>

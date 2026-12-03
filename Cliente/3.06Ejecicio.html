@@ -1,0 +1,29 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      let elementos = [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+      ];
+      let pos = elementos.indexOf(true);
+      let posciciones = [];
+
+      do {
+        document.write("Posición: " + pos + "<br>");
+        posciciones.push(pos);
+        pos = elementos.indexOf(true, pos + 1);
+      } while (pos < elementos.length && pos !== -1);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<html>
+  <head>
+    <title>5.11 Validación de correo electrónico</title>
+  </head>
+  <body>
+    <script>
+      let EsValido = new RegExp(/\w+@\w+\.\w+/);
+
+      let email = "fweer@gmail.com";
+      let email2 = "df@@gmail.com";
+
+      document.write(`${email} es: ${EsValido.test(email)} <br>`);
+      document.write(`${email2} es: ${EsValido.test(email2)}`);
+    </script>
+  </body>
+</html>

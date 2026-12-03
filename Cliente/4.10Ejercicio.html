@@ -1,0 +1,17 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      let letras = ["c", "o", "r", "a", "z", "ó", "n"];
+      let sinTildes = new Array();
+
+      sinTildes = letras.filter((letra) => {
+        return !"áéíóúÁÉÍÓÚ".includes(letra);
+      });
+
+      console.log(sinTildes);
+    </script>
+  </body>
+</html>

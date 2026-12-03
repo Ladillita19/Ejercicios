@@ -1,0 +1,25 @@
+<html>
+  <head>
+    <title>3,03 Dibujar tablas</title>
+  </head>
+  <body>
+    <script>
+      let hojas = "okpplkppkhgthhtdss";
+
+      const Viento = (hojas) => {
+        let sendero = hojas;
+
+        for (let i = 0; i < sendero.length; i++) {
+          if (sendero.charAt(i) == sendero.charAt(i + 1)) {
+            sendero = sendero.slice(i, i + 2);
+            Viento(sendero);
+          }
+        }
+        console.log(sendero);
+      };
+
+      console.log(hojas);
+      Viento(hojas);
+    </script>
+  </body>
+</html>

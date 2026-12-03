@@ -1,0 +1,28 @@
+<html>
+  <head>
+    <title>3,03 Dibujar tablas</title>
+  </head>
+  <body>
+    <script>
+      let texto =
+        "El desarrollo de la tecnología ha cambiado considerablemente nuestra forma de comunicarnos, trabajar y acceder a la información. Actualmente, Internet permite conectar a personas de diferentes partes del mundo en cuestión de segundos, facilitando el intercambio de conocimientos y la realización de numerosas actividades cotidianas. Sin embargo, este avance también plantea nuevos desafíos, como la protección de los datos personales, la seguridad informática y la necesidad de aprender a utilizar correctamente las herramientas digitales. Por ello, resulta fundamental adaptarse a los cambios tecnológicos y desarrollar habilidades que permitan aprovechar sus ventajas de manera responsable.";
+      let palabras = new Map();
+
+      do {
+        let palabra = prompt("ingresa la palabra").trim().toLowerCase();
+        texto = texto.toLowerCase();
+        indice = texto.indexOf(palabra);
+
+        if (indice > 1) {
+          palabras.set(palabra, indice);
+        }
+      } while (confirm("¿quieres introducir otra palabra?"));
+
+      for (const [palabra, indice] of palabras) {
+        document.write(
+          `La primera aparicion de ${palabra} se encuentra en el indice ${indice} <br>`,
+        );
+      }
+    </script>
+  </body>
+</html>

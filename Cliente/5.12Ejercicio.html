@@ -1,0 +1,20 @@
+<html>
+  <head>
+    <title>5.11 Validación de correo electrónico</title>
+  </head>
+  <body>
+    <script>
+      let EsValido = new RegExp(/^([0-9]{8}[A-Z]{1})$/);
+
+      let dni = "12345678A";
+      let dni2 = "12345678AF";
+      let dni3 = "1234567A";
+      let dni4 = "12345678a";
+
+      document.write(`${dni}: ${EsValido.test(dni)} <br>`);
+      document.write(`${dni2}: ${EsValido.test(dni2)} <br>`);
+      document.write(`${dni3}: ${EsValido.test(dni3)} <br>`);
+      document.write(`${dni4}: ${EsValido.test(dni4)}`);
+    </script>
+  </body>
+</html>

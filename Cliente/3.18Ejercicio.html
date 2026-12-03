@@ -1,0 +1,22 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      let carrito = new Map();
+      let cantidad = 0;
+      let canActual = 0;
+      do {
+        let nombre = prompt("Ingrese el nombre del producto: ");
+        cantidad = parseInt(prompt("Ingrese la cantidad del producto: "));
+        canActual = carrito.get(nombre) || 0;
+        carrito.set(nombre, cantidad + canActual);
+      } while (confirm("¿Desea agregar otro producto?"));
+
+      for (let [nombre, cantidad] of carrito) {
+        document.write(`Producto: ${nombre}, Cantidad : ${cantidad} <br>`);
+      }
+    </script>
+  </body>
+</html>

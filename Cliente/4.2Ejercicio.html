@@ -1,0 +1,60 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      function Jugar(partidas = 5) {
+        let jugador1 = new Array(partidas);
+        let jugador2 = new Array(partidas);
+        var contador = 0;
+
+        for (let i = 0; i < partidas; i++) {
+          console.log("jugador 1 lanza sus dados");
+          jugador1[i] = dado();
+          jugador1[i] += dado();
+          console.log("El jugador 1 ha sumnado " + jugador1[i] + "<br>");
+
+          console.log("jugador 2 lanza sus dados");
+          jugador2[i] = dado();
+          jugador2[i] += dado();
+          console.log("El jugador 2 ha sumnado " + jugador2[i] + "<br>");
+        }
+
+        DefinirGanador(ContarPuntos(jugador1), ContarPuntos(jugador2));
+        document.write("<br> Fin del juego <br> <br>");
+      }
+
+      function ContarPuntos(Jugador) {
+        let suma = 0;
+        for (let dados of Jugador) {
+          document.write(`jugador  obtuvo: ${dados}, <br> `);
+          suma += dados;
+        }
+        document.write(`lo que da un total de: ` + suma + "<br>");
+        return suma;
+      }
+
+      function dado() {
+        let dado = Math.floor(Math.random() * 6) + 1;
+        return dado;
+      }
+
+      function DefinirGanador(jugador1, jugador2) {
+        if (jugador1 > jugador2) {
+          document.write("El jugador 1 ha ganado" + "<br>");
+        } else if (jugador1 < jugador2) {
+          document.write("El jugador 2 ha ganado" + "<br>");
+        } else {
+          document.write("Empate" + "<br>");
+        }
+      }
+
+      Jugar();
+
+      Jugar(3);
+
+      Jugar(10);
+    </script>
+  </body>
+</html>

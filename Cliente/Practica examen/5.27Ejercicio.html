@@ -1,0 +1,23 @@
+<html>
+  <head>
+    <title>3,03 Dibujar tablas</title>
+  </head>
+  <body>
+    <script>
+      let validarPrecio = new RegExp(/^[0-9]+[.,]?([0-9]{2}) €$/);
+
+      let precio = "15,50 €";
+
+      if (validarPrecio.test(precio)) {
+        document.write("Precio válido");
+      } else {
+        document.write("Precio no válido");
+      }
+
+      console.log(validarPrecio.test("15,50 €")); // true
+      console.log(validarPrecio.test("15.50 €")); // true
+      console.log(validarPrecio.test("15,5 €")); // false
+      console.log(validarPrecio.test("15,50€")); // false
+    </script>
+  </body>
+</html>

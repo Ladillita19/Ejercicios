@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      let n;
+
+      n = prompt("Ingrese un número entero positivo:");
+
+      const sumarDigitos = (num) => {
+        let suma = 0;
+        if (num.length === 0) {
+          return 0;
+        }
+        suma += parseInt(num.charAt(0));
+        num = num.slice(1);
+        return suma + sumarDigitos(num);
+      };
+
+      console.log(sumarDigitos(n));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      let nombres = [
+        "columna",
+        "calavera",
+        "casa",
+        "coche",
+        "cocodrilo",
+        "cuchara",
+        "cuchillo",
+        "cuerda",
+        "cuadro",
+        "cuaderno",
+      ];
+
+      let nombresMas = new Array();
+
+      const PrimeraMayuscula = (nombres) => {
+        let nombreMayus = nombres.map((nombre) => {
+          return nombre.charAt(0).toUpperCase() + nombre.slice(1);
+        });
+        return nombreMayus;
+      };
+
+      console.log(nombres);
+      console.log(PrimeraMayuscula(nombres));
+    </script>
+  </body>
+</html>

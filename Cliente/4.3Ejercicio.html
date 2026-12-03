@@ -1,0 +1,36 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      Jugar("javascript");
+
+      function adivinaPalabra(intento, palabraSecreta) {
+        let aciertos = "";
+        for (let i = 0; i < palabraSecreta.length; i++) {
+          if (intento[i] === palabraSecreta[i]) {
+            aciertos += intento[i];
+          } else {
+            aciertos += "-";
+          }
+        }
+
+        return aciertos;
+      }
+
+      function Jugar(palabraSecreta) {
+        let resultado = "";
+        do {
+          let intento = prompt("Adivina la palabra secreta: ");
+          resultado = adivinaPalabra(intento, palabraSecreta);
+          if (resultado === palabraSecreta) {
+            document.write("¡Felicidades! Has adivinado la palabra secreta:");
+          } else {
+            document.write(`${resultado} <br>`);
+          }
+        } while (resultado !== palabraSecreta);
+      }
+    </script>
+  </body>
+</html>

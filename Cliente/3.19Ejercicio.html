@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <script>
+      let nomina = new Map();
+      let nombre;
+      let departamento;
+
+      do {
+        nombre = prompt("ingrese el nombre del empleado: ");
+        departamento = prompt("ingrese el departamento del empleado: ");
+        nomina.set(nombre, departamento);
+      } while (confirm("¿Desea agregar otro empleado?"));
+
+      for (let [nombre, departamento] of nomina) {
+        document.write(
+          `Empleado: ${nombre}, Departamento: ${departamento} <br>`,
+        );
+      }
+    </script>
+  </body>
+</html>
